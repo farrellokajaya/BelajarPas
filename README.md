@@ -31,5 +31,3 @@ Aplikasi akan menggunakan HTML, CSS, dan JavaScript tanpa framework. Browser men
 
 - **3A** — Aplikasi kuis, tautan demo dan/atau 2–3 tangkapan layar, langkah pengerjaan, prompt utama, dan alat yang digunakan.
 - **3B** — [Rencana landing page](docs/PRD.md#rencana-landing-page). Halaman yang bisa dibuka secara daring bersifat opsional.
-
-Gunakan data contoh pada semua bukti demo. Dokumen tugas pribadi dan panduan kerja lokal di `file/` dikecualikan dari Git.
