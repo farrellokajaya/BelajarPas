@@ -2,7 +2,9 @@
 
 BelajarPas is an Indonesian-language quiz designed to help high school and university students explore their study habits and try a new way to learn.
 
-**Project status** — The starter page, local development server, and automated tests are in place. The quiz and results screens are still in development.
+**Project status** — The responsive Buku Ceria landing page
+and first question preview are available. Full quiz functionality
+is under development.
 
 ## Planned quiz experience
 
@@ -32,7 +34,11 @@ npm install
 npm run dev
 ```
 
-Open [BelajarPas locally](http://127.0.0.1:8080) to view the starter page. The server serves files from `public/`. Press Ctrl+C to stop it.
+Open [BelajarPas locally](http://127.0.0.1:8080) to view the
+landing page and quiz preview.
+
+The development server serves files from `public/`.
+Press Ctrl+C to stop it.
 
 ### Run tests
 
@@ -40,7 +46,9 @@ Open [BelajarPas locally](http://127.0.0.1:8080) to view the starter page. The s
 npm test
 ```
 
-The Node.js test runner checks the HTML references and verifies that JavaScript displays the page description.
+The Node.js tests check the landing page content, asset references, and quiz preview. They also verify that opening the preview shows the dialog and closing it resets the answer.
+
+For a browser check, open the preview with the keyboard, choose an answer, and press Escape. Confirm that focus returns to the start button and that reopening the preview shows no selection.
 
 ### Generate a coverage report
 
@@ -48,7 +56,7 @@ The Node.js test runner checks the HTML references and verifies that JavaScript 
 npm run coverage
 ```
 
-This command runs the tests and writes JavaScript coverage to `lcov.info` in the project root for future SonarQube analysis. Git ignores this generated file.
+This command runs the tests and writes JavaScript coverage to `lcov.info` in the project root for SonarQube analysis. Git ignores this generated file.
 
 ## SonarQube analysis
 
@@ -67,14 +75,18 @@ Quality Gate verification.
 
 Set the authentication token in the current PowerShell session.
 
+```powershell
 $env:SONAR_TOKEN = Read-Host "Enter SonarQube token" -MaskInput
+```
 
 Never commit authentication tokens to version control.
 
 ### Run analysis
 
+```powershell
 npm run coverage
 sonar-scanner
+```
 
 The scanner imports the LCOV coverage report and waits for
 the Quality Gate result.

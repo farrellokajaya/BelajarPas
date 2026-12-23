@@ -2,22 +2,72 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>BelajarPas - Kuis Gaya Belajar</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kenali kebiasaan belajarmu melalui 8 pertanyaan sederhana dan temukan tips belajar yang sesuai untukmu.">
+  <title>BelajarPas — Kuis Gaya Belajar</title>
+  <link rel="icon" href="./assets/buku-ceria.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
-
 <body>
-  <main>
-    <h1>BelajarPas</h1>
-    <p id="description"></p>
+  <main class="page">
+    <header class="brand">
+      <span class="brand-icon" aria-hidden="true">✳</span>
+      BelajarPas
+    </header>
 
-    <noscript>
-      Aktifkan JavaScript untuk menggunakan BelajarPas.
-    </noscript>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Kuis gaya belajar / 8 soal</p>
+        <h1 id="hero-title">Belajar lebih <em>pas</em> buatmu.</h1>
+        <p class="hero-description">
+          Baca berulang kali, tapi materi belum melekat?
+          Kenali kebiasaanmu dan temukan satu tips untuk sesi belajar berikutnya.
+        </p>
+        <button class="primary-button" id="start-quiz" type="button" disabled>
+          Mulai kuis <span aria-hidden="true">↗</span>
+        </button>
+        <p class="hero-note">
+          Jawab 8 soal, isi nama dan email contoh, lalu lihat hasilmu.
+        </p>
+        <noscript>Aktifkan JavaScript untuk menggunakan fitur kuis.</noscript>
+      </div>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <img src="./assets/buku-ceria.svg" alt="" width="500" height="460">
+      </div>
+    </section>
+
+    <footer class="categories">
+      <span>01 &nbsp; Visual</span>
+      <span>02 &nbsp; Auditori</span>
+      <span>03 &nbsp; Kinestetik</span>
+    </footer>
   </main>
+
+  <dialog id="quiz-preview" aria-labelledby="question-title">
+    <form method="dialog">
+      <p class="eyebrow">Pratinjau kuis / 01 dari 08</p>
+      <h2 id="question-title">Saat belajar tentang hujan, apa yang ingin kamu lakukan?</h2>
+      <fieldset>
+        <legend>Pilih satu jawaban</legend>
+        <label class="answer">
+          <input type="radio" name="answer" value="visual">
+          Mengamati diagram siklus air
+        </label>
+        <label class="answer">
+          <input type="radio" name="answer" value="auditory">
+          Mendengarkan penjelasan
+        </label>
+        <label class="answer">
+          <input type="radio" name="answer" value="kinesthetic">
+          Mencoba simulasi penguapan
+        </label>
+      </fieldset>
+      <button class="primary-button" type="submit">
+        Kembali ke beranda <span aria-hidden="true">↩</span>
+      </button>
+    </form>
+  </dialog>
 </body>
 </html>
