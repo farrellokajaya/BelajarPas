@@ -28,8 +28,9 @@
           Mulai kuis <span aria-hidden="true">↗</span>
         </button>
         <p class="hero-note">
-          Jawab 8 soal, isi nama dan email contoh, lalu lihat hasilmu.
+          Jawab 8 soal. Kamu bisa kembali untuk mengubah pilihanmu.
         </p>
+        <p id="unavailable" role="alert" hidden>Kuis belum tersedia. Coba lagi nanti.</p>
         <noscript>Aktifkan JavaScript untuk menggunakan fitur kuis.</noscript>
       </div>
 
@@ -45,29 +46,42 @@
     </footer>
   </main>
 
-  <dialog id="quiz-preview" aria-labelledby="question-title">
-    <form method="dialog">
-      <p class="eyebrow">Pratinjau kuis / 01 dari 08</p>
-      <h2 id="question-title">Saat belajar tentang hujan, apa yang ingin kamu lakukan?</h2>
-      <fieldset>
-        <legend>Pilih satu jawaban</legend>
-        <label class="answer">
-          <input type="radio" name="answer" value="visual">
-          Mengamati diagram siklus air
+  <dialog id="quiz" aria-label="Kuis gaya belajar">
+    <div class="quiz-header">
+      <label class="eyebrow" for="progress" id="position">Soal 01 dari 08</label>
+      <button class="exit" type="button" aria-label="Keluar dan hapus jawaban" title="Keluar dan hapus jawaban">×</button>
+    </div>
+    <progress id="progress" max="8" value="1"></progress>
+    <form id="questions" autocomplete="off">
+      <fieldset aria-describedby="error">
+        <legend tabindex="-1"></legend>
+        <label class="answer" for="answer-1">
+          <input id="answer-1" type="radio" name="answer">
+          <span>Pilihan 1</span>
         </label>
-        <label class="answer">
-          <input type="radio" name="answer" value="auditory">
-          Mendengarkan penjelasan
+        <label class="answer" for="answer-2">
+          <input id="answer-2" type="radio" name="answer">
+          <span>Pilihan 2</span>
         </label>
-        <label class="answer">
-          <input type="radio" name="answer" value="kinesthetic">
-          Mencoba simulasi penguapan
+        <label class="answer" for="answer-3">
+          <input id="answer-3" type="radio" name="answer">
+          <span>Pilihan 3</span>
         </label>
       </fieldset>
-      <button class="primary-button" type="submit">
-        Kembali ke beranda <span aria-hidden="true">↩</span>
-      </button>
+      <p id="error" role="alert" hidden>Pilih satu jawaban untuk melanjutkan.</p>
+      <div class="actions">
+        <button id="back" type="button" hidden>← Kembali</button>
+        <button class="primary-button" type="submit">Lanjut</button>
+      </div>
     </form>
+    <section id="complete" hidden>
+      <h2 tabindex="-1">Semua soal terjawab!</h2>
+      <p>Kamu bisa meninjau jawabanmu. Jika kembali ke beranda, jawaban akan dihapus.</p>
+      <div class="actions">
+        <button id="review" type="button">Tinjau jawaban</button>
+        <button class="primary-button" id="finish" type="button">Ke beranda</button>
+      </div>
+    </section>
   </dialog>
 </body>
 </html>
