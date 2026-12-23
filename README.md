@@ -1,33 +1,69 @@
 # BelajarPas
 
-**Kuis gaya belajar untuk siswa SMA dan mahasiswa.** Pengguna menjawab delapan pertanyaan tentang kebiasaan belajar, mengisi nama dan email contoh, lalu mendapat satu hasil beserta tips yang bisa langsung dicoba.
+BelajarPas is an Indonesian-language quiz designed to help high school and university students explore their study habits and try a new way to learn.
 
-**Status proyek** — Tahap perancangan. Kode aplikasi, demo, dan hasil pengujian belum tersedia.
+**Project status** — The starter page, local development server, and automated tests are in place. The quiz and results screens are still in development.
 
-## Pengalaman pengguna
+## Planned quiz experience
 
-1. Buka kuis dan jawab delapan pertanyaan.
-2. Masukkan nama dan email contoh sebelum melihat hasil.
-3. Lihat kecenderungan visual, auditori, atau kinestetik dan coba saran belajar yang sesuai.
+1. Answer eight questions about how you study.
+2. Enter a sample name and email address to view your result.
+3. Explore your visual, auditory, or kinesthetic learning preference and try a study tip.
 
-Hasil kuis merangkum pilihan pengguna selama sesi. Pengguna tetap dapat mencoba cara belajar lain.
+The result will reflect your answers in that session. You can experiment with any study method.
 
-## Rancangan teknis
+## Technical overview
 
-Aplikasi akan menggunakan HTML, CSS, dan JavaScript tanpa framework. Browser menghitung skor secara lokal. Formulir hanya untuk simulasi, tanpa akun, server aplikasi, atau database.
+The app uses HTML, CSS, and vanilla JavaScript. The browser will calculate scores locally and discard the sample contact details after validation. The quiz requires no account, application server, or database.
 
-## Panduan membaca
+## Getting started
 
-| Dokumen | Pertanyaan yang dijawab |
+The development environment uses Node.js 22.12.0 and npm 10.9.0. Run the following commands from the project root.
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Start the development server
+
+```bash
+npm run dev
+```
+
+Open [BelajarPas locally](http://127.0.0.1:8080) to view the starter page. The server serves files from `public/`. Press Ctrl+C to stop it.
+
+### Run tests
+
+```bash
+npm test
+```
+
+The Node.js test runner checks the HTML references and verifies that JavaScript displays the page description.
+
+### Generate a coverage report
+
+```bash
+npm run coverage
+```
+
+This command runs the tests and writes JavaScript coverage to `lcov.info` in the project root for future SonarQube analysis. Git ignores this generated file.
+
+## Project documentation
+
+The following documents are written in Indonesian.
+
+| Document | Topics |
 | --- | --- |
-| [Product Requirements Document](docs/PRD.md) | Apa yang dialami pengguna dan bagaimana rancangan landing page? |
-| [General Requirement Sheet](docs/GENERAL_REQUIREMENT_SHEET.md) | Apa batas pekerjaan dan syarat serah terima? |
-| [Technical Requirement Sheet](docs/TECHNICAL_REQUIREMENT_SHEET.md) | Bagaimana aturan fitur, keamanan, pengujian, dan rilisnya? |
-| [Arsitektur](docs/ARCHITECTURE.md) | Bagaimana antarmuka dan logika kuis bekerja bersama? |
-| [ERD konseptual](docs/ERD.md) | Data apa yang saling terkait dan berapa lama data digunakan? |
-| [Panduan desain](docs/DESIGN.md) | Bagaimana desain Buku Ceria diterapkan pada setiap layar? |
+| [Product Requirements Document](docs/PRD.md) | User journey and landing page plan |
+| [General Requirement Sheet](docs/GENERAL_REQUIREMENT_SHEET.md) | Project scope and acceptance criteria |
+| [Technical Requirement Sheet](docs/TECHNICAL_REQUIREMENT_SHEET.md) | Scoring, security, testing, and release criteria |
+| [Architecture](docs/ARCHITECTURE.md) | How the interface and quiz logic work together |
+| [Conceptual Entity Relationship Diagram](docs/ERD.md) | Data relationships and lifecycle |
+| [Design Guidelines](docs/DESIGN.md) | The Buku Ceria visual style and screen interactions |
 
-## Hasil yang akan diserahkan
+## Deliverables
 
-- **3A** — Aplikasi kuis, tautan demo dan/atau 2–3 tangkapan layar, langkah pengerjaan, prompt utama, dan alat yang digunakan.
-- **3B** — [Rencana landing page](docs/PRD.md#rencana-landing-page). Halaman yang bisa dibuka secara daring bersifat opsional.
+- **3A — Quiz application.** Provide a demo link, two or three screenshots, or both. Include the development steps, key AI prompts, and tools used.
+- **3B — Landing page.** Submit the [landing page plan](docs/PRD.md#rencana-landing-page). A live page is optional.

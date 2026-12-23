@@ -1,0 +1,15 @@
+{
+  "name": "belajarpas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A simple learning style quiz for students.",
+  "type": "module",
+  "scripts": {
+    "dev": "http-server public -a 127.0.0.1 -p 8080 -c-1",
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=public/*.js --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

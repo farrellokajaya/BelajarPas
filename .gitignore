@@ -1,2 +1,19 @@
-# Personal assignment documents
+# Local project files
 /file/
+
+# Dependencies
+node_modules/
+
+# Test coverage
+coverage/
+lcov.info
+
+# Environment variables
+.env
+.env.*
+
+# SonarQube
+.scannerwork/
+
+# Logs
+*.log
