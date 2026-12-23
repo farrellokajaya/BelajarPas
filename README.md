@@ -2,9 +2,7 @@
 
 BelajarPas is an Indonesian-language quiz designed to help high school and university students explore their study habits and try a new way to learn.
 
-**Project status** — The responsive Buku Ceria landing page
-and first question preview are available. Full quiz functionality
-is under development.
+**Project status** — The Buku Ceria landing page and all eight quiz questions are available. You can review your answers before returning to the landing page. The contact form, scoring, and study tips are planned for later releases.
 
 ## Planned quiz experience
 
@@ -34,8 +32,7 @@ npm install
 npm run dev
 ```
 
-Open [BelajarPas locally](http://127.0.0.1:8080) to view the
-landing page and quiz preview.
+Open [BelajarPas locally](http://127.0.0.1:8080) and select **Mulai kuis** to begin. Answers stay in memory while the quiz is open. Closing the quiz or reloading the page clears them.
 
 The development server serves files from `public/`.
 Press Ctrl+C to stop it.
@@ -46,9 +43,9 @@ Press Ctrl+C to stop it.
 npm test
 ```
 
-The Node.js tests check the landing page content, asset references, and quiz preview. They also verify that opening the preview shows the dialog and closing it resets the answer.
+The Node.js tests cover the landing page, question bank, navigation, validation, answer changes, and session reset.
 
-For a browser check, open the preview with the keyboard, choose an answer, and press Escape. Confirm that focus returns to the start button and that reopening the preview shows no selection.
+For a browser check, try advancing without a selection. Choose an answer, move forward, then go back and change it. Finish all eight questions and select **Tinjau jawaban** to check the updated answer. Press Escape and confirm that focus returns to the start button. Reopen the quiz and check that the first question has no selection.
 
 ### Generate a coverage report
 

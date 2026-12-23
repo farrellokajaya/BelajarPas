@@ -97,7 +97,8 @@ button:disabled {
 }
 
 h1,
-h2 {
+h2,
+legend {
   font-family: "Arial Black", Arial, sans-serif;
   font-weight: 900;
 }
@@ -196,12 +197,12 @@ h2 {
   font-weight: 600;
 }
 
-/* Question preview */
+/* Quiz */
 
 dialog {
-  width: min(90%, 560px);
+  width: min(90%, 610px);
   max-height: 90dvh;
-  padding: clamp(20px, 4vw, 36px);
+  padding: 12px clamp(20px, 4vw, 36px) 30px;
   background-color: var(--color-background);
   color: var(--color-text);
   border: 2px solid var(--color-text);
@@ -220,8 +221,73 @@ fieldset {
   border: 0;
 }
 
+.quiz-header,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quiz-header button,
+.actions button:not(.primary-button) {
+  background: transparent;
+  border: 0;
+  color: var(--color-text);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.exit {
+  font-size: 26px;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e4dcef;
+  accent-color: var(--color-primary);
+}
+
+progress::-webkit-progress-bar {
+  background: #e4dcef;
+}
+
+progress::-webkit-progress-value {
+  background: var(--color-primary);
+}
+
+progress::-moz-progress-bar {
+  background: var(--color-primary);
+}
+
 legend {
-  margin-bottom: 12px;
+  padding: 0;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.18;
+  margin: 0 0 20px;
+}
+
+#questions {
+  margin-top: 22px;
+}
+
+.actions .primary-button {
+  margin-left: auto;
+  width: auto;
+}
+
+#error,
+#unavailable {
+  color: #a62a21;
   font-weight: 600;
 }
 
