@@ -1,0 +1,39 @@
+
+> belajarpas@0.1.0 coverage
+> node --test --experimental-test-coverage --test-coverage-include=public/*.js --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info
+
+✔ Landing page loads the required application assets (5.9639ms)
+✔ Landing page displays the quiz introduction (0.3455ms)
+✔ Landing page displays all learning style categories (0.1939ms)
+✔ Eight distinct questions each offer one choice per category (1.445ms)
+✔ Each category has an Indonesian description and its approved activity (0.3481ms)
+✔ Contact fields are required and excluded from native form submission (0.3642ms)
+✔ Quiz and contact errors are linked to their controls (0.3342ms)
+✔ Quiz and contact form validate in order, preserve edits and reset on exit (10.1091ms)
+✔ Scores VVVVVVVV in question order and selects V (3.0998ms)
+✔ Scores KAAVAKAA in question order and selects A (0.2301ms)
+✔ Scores KKVAKKVK in question order and selects K (0.1461ms)
+✔ Scores AVVAVAAV in question order and selects A (0.148ms)
+✔ Scores KVAAVKAV in question order and selects V (0.14ms)
+✔ Rejects missing, extra, mismatched and malformed answers (0.3074ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.6325
+ℹ start of coverage report
+ℹ --------------------------------------------------------------
+ℹ file          | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------
+ℹ public        |        |          |         | 
+ℹ  app.js       | 100.00 |   100.00 |  100.00 | 
+ℹ  questions.js | 100.00 |   100.00 |  100.00 | 
+ℹ  results.js   | 100.00 |   100.00 |  100.00 | 
+ℹ  scoring.js   | 100.00 |   100.00 |  100.00 | 
+ℹ --------------------------------------------------------------
+ℹ all files     | 100.00 |   100.00 |  100.00 | 
+ℹ --------------------------------------------------------------
+ℹ end of coverage report

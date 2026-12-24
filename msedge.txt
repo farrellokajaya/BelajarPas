@@ -1,0 +1,9 @@
+msedge 159.0.4402.78
+(node:38352) [DEP0066] DeprecationWarning: OutgoingMessage.prototype._headers is deprecated
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS no JS
+PASS 360 800
+PASS 1280 720
+PASS 390 844
+PASS 768 1024
+PASS 1920 1080
