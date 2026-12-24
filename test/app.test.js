@@ -1,5 +1,6 @@
 import test from "node:test";
 import { questions } from "../public/questions.js";
+import { results } from "../public/results.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
@@ -51,6 +52,21 @@ test("Eight distinct questions each offer one choice per category", () => {
   assert.match(html, /<progress id="progress" max="8"/);
 });
 
+test("Each category has an Indonesian description and its approved activity", () => {
+  assert.deepEqual(Object.keys(results).sort(), ["A", "K", "V"]);
+  for (const [code, label, activity] of [
+    ["V", "Visual", "Gambar siklus air"],
+    ["A", "Auditori", "Jelaskan proses hujan"],
+    ["K", "Kinestetik", "kartu terpisah"],
+  ]) {
+    assert.equal(results[code].label, label);
+    assert.ok(results[code].description.includes("cenderung"));
+    assert.ok(results[code].tip.includes(activity));
+  }
+  assert.match(html, /Coba hari ini/);
+  assert.match(html, /id="complete"[^>]* hidden/);
+});
+
 test("Contact fields are required and excluded from native form submission", () => {
   const contact = html.match(/<form id="contact".*?<\/form>/s)[0];
   assert.match(contact, /Gunakan nama dan email contoh\. Isian tidak disimpan\./);
@@ -99,7 +115,7 @@ test("Quiz and contact form validate in order, preserve edits and reset on exit"
     name.value = "";
     email.value = "";
   };
-  complete.querySelector = querySelector;
+  complete.hidden = true;
   globalThis.document = { querySelector, querySelectorAll: () => radios };
   t.after(() => {
     delete globalThis.document;
@@ -169,6 +185,11 @@ test("Quiz and contact form validate in order, preserve edits and reset on exit"
   email.value = "demo@example.com";
   assert.equal(submit(), false);
   assert.deepEqual(app.getResult(), { category: "A", scores: { V: 0, A: 7, K: 1 } });
+  const category = querySelector("#category");
+  assert.equal(category.textContent, "Auditori");
+  assert.equal(category.focus.mock.callCount(), 1);
+  assert.equal(querySelector("#description").textContent, results.A.description);
+  assert.equal(querySelector("#tip").textContent, results.A.tip);
   assert.equal(contact.hidden, true);
   assert.equal(name.value, "");
   assert.equal(email.value, "");
@@ -178,15 +199,23 @@ test("Quiz and contact form validate in order, preserve edits and reset on exit"
   assert.deepEqual(app.getResult().scores, { V: 0, A: 7, K: 1 });
   click(querySelector("#review"));
   assert.equal(app.getResult(), null);
+  assert.equal(complete.hidden, true);
+  assert.equal(category.textContent, "");
   assert.equal(radios.find((radio) => radio.checked).value, "K");
-  choose("V");
-  for (let i = 0; i < 8; i++) next();
+  for (const code of "KVAAVKAV") {
+    choose(code);
+    next();
+  }
   assert.equal(contact.hidden, false);
   name.value = "Demo";
   email.value = "demo@example.com";
   submit();
-  assert.deepEqual(app.getResult().scores, { V: 1, A: 7, K: 0 });
+  assert.deepEqual(app.getResult().scores, { V: 3, A: 3, K: 2 });
+  assert.equal(category.textContent, "Visual");
+  assert.equal(querySelector("#tip").textContent, results.V.tip);
   click(querySelector("#finish"));
+  assert.equal(complete.hidden, true);
+  assert.equal(querySelector("#tip").textContent, "");
   assert.equal(app.getResult(), null);
   click(start);
   assert.ok(radios.every((radio) => !radio.checked));

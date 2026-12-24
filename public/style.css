@@ -110,7 +110,8 @@ h1 {
   letter-spacing: -0.068em;
 }
 
-h1 em {
+h1 em,
+#category {
   color: var(--color-primary);
   font-style: normal;
   text-decoration: underline wavy var(--color-coral) 0.06em;
@@ -316,6 +317,37 @@ legend {
   margin: 8px 0 0;
 }
 
+#complete {
+  container-type: inline-size;
+}
+
+#category {
+  font-size: min(15cqi, clamp(40px, 11.7vw, 68px));
+  text-transform: uppercase;
+  letter-spacing: -0.06em;
+  margin: 22px 0 24px;
+}
+
+#complete p {
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.study-tip {
+  background: var(--color-white);
+  box-shadow: 3px 3px var(--color-text);
+}
+
+.study-tip h3 {
+  color: var(--color-primary);
+  margin: 0 0 6px;
+}
+
+.study-tip p {
+  margin: 0;
+}
+
+.study-tip,
 #contact > input,
 .answer {
   min-height: 44px;
@@ -375,6 +407,10 @@ legend {
   h1 {
     margin: 22px 0;
     font-size: clamp(50px, 6.3vw, 102px);
+  }
+
+  #category {
+    font-size: min(15cqi, clamp(50px, 6.3vw, 102px));
   }
 
   .hero-description {
