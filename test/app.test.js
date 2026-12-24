@@ -104,7 +104,7 @@ test("Quiz and contact form validate in order, preserve edits and reset on exit"
   t.after(() => {
     delete globalThis.document;
   });
-  await import("../public/app.js");
+  const app = await import("../public/app.js");
   assert.equal(start.disabled, false);
   click(start);
   assert.equal(quiz.showModal.mock.callCount(), 1);
@@ -146,6 +146,7 @@ test("Quiz and contact form validate in order, preserve edits and reset on exit"
   submit();
   assert.equal(email.focus.mock.callCount(), 1);
   assert.equal(querySelector("#email-error").hidden, false);
+  assert.equal(app.getResult(), null);
   assert.equal(complete.hidden, true);
   click(querySelector("#edit-answers"));
   assert.equal(contact.hidden, true);
@@ -156,21 +157,37 @@ test("Quiz and contact form validate in order, preserve edits and reset on exit"
   email.value = "demo@example.com";
   email.validity.valid = true;
   email.dispatchEvent(new Event("input"));
+  // Simulate a corrupted answer after the form has opened.
+  choose("invalid");
+  submit();
+  assert.equal(app.getResult(), null);
+  assert.equal(error.hidden, false);
+  assert.equal(progress.value, 8);
+  choose("A");
+  next();
+  name.value = "Demo";
+  email.value = "demo@example.com";
   assert.equal(submit(), false);
+  assert.deepEqual(app.getResult(), { category: "A", scores: { V: 0, A: 7, K: 1 } });
   assert.equal(contact.hidden, true);
   assert.equal(name.value, "");
   assert.equal(email.value, "");
   assert.equal(complete.hidden, false);
   assert.equal(submit(), false);
   assert.equal(complete.hidden, false);
+  assert.deepEqual(app.getResult().scores, { V: 0, A: 7, K: 1 });
   click(querySelector("#review"));
+  assert.equal(app.getResult(), null);
   assert.equal(radios.find((radio) => radio.checked).value, "K");
+  choose("V");
   for (let i = 0; i < 8; i++) next();
   assert.equal(contact.hidden, false);
   name.value = "Demo";
   email.value = "demo@example.com";
   submit();
+  assert.deepEqual(app.getResult().scores, { V: 1, A: 7, K: 0 });
   click(querySelector("#finish"));
+  assert.equal(app.getResult(), null);
   click(start);
   assert.ok(radios.every((radio) => !radio.checked));
   click(querySelector(".exit"));

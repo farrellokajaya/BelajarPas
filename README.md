@@ -2,7 +2,7 @@
 
 BelajarPas is an Indonesian-language quiz designed to help high school and university students explore their study habits and try a new way to learn.
 
-**Project status** — Complete eight questions, review your answers and validate a sample name and email. **Lihat hasil** currently opens the completion screen. Scoring and study tips are planned for a later release.
+**Project status** — After validation, **Lihat hasil** calculates the score and opens the completion screen. Personalized results and study tips are planned for a later release.
 
 ## Planned quiz experience
 
@@ -14,7 +14,13 @@ The result will reflect your answers in that session. You can experiment with an
 
 ## Technical overview
 
-The app uses HTML, CSS, and vanilla JavaScript. The browser will calculate scores locally and discard the sample contact details after validation. The quiz requires no account, application server, or database.
+The app uses HTML, CSS, and vanilla JavaScript. The browser discards sample contact details after validation. The quiz requires no account, application server, or database.
+
+### Scoring
+
+`scoreQuiz` in [public/scoring.js](public/scoring.js) reads the latest choice for each of the eight question IDs. Each choice adds one point to Visual (V), Auditory (A), or Kinesthetic (K). Invalid answer sets return no result. For a tie, the first top-scoring category in question order wins. For example, `K V A A V K A V` gives V and A three points each. V wins at question 2 because K has only two points.
+
+The result stays in memory until review, exit or reload. Reviewing answers and submitting again recalculates the score from zero. See the [approved scoring cases](docs/TECHNICAL_REQUIREMENT_SHEET.md#aturan-skor).
 
 ## Getting started
 
