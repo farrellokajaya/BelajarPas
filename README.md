@@ -2,7 +2,7 @@
 
 BelajarPas is an Indonesian-language quiz designed to help high school and university students explore their study habits and try a new way to learn.
 
-**[Submission overview](docs/FINAL_SUBMISSION.md)** · [Development workflow and contributions](docs/DEVELOPMENT_LOG.md#pembagian-kerja-dengan-ai) · [QA report](docs/QA_REPORT.md) · [Landing page plan](docs/PRD.md#rencana-landing-page)
+**[Try BelajarPas](https://farrellokajaya-belajarpas.vercel.app/)** · [Submission overview](docs/FINAL_SUBMISSION.md) · [Development workflow and contributions](docs/DEVELOPMENT_LOG.md#pembagian-kerja-dengan-ai) · [QA report](docs/QA_REPORT.md) · [Landing page plan](docs/PRD.md#rencana-landing-page)
 
 ## Quiz experience
 
@@ -127,4 +127,6 @@ The following documents are written in Indonesian.
 
 ## Verification summary
 
-All 14 Node.js tests and 45 browser scenarios passed on the tested revision. Full click and keyboard journeys met the 200 ms result-rendering target. Instant scripted input exceeded it on the first trial of two runs. See the [measurements and limitations](docs/QA_REPORT.md#waktu-tampil-hasil).
+On 25 December 2026, all 10 click journeys on Vercel displayed results within 26.0–31.3 ms. Two of 20 instant scripted journeys exceeded 200 ms. See the [production checks and mobile Lighthouse audit](docs/QA_REPORT.md#verifikasi-vercel).
+
+Locally, all 14 Node.js tests and 45 browser scenarios passed on the tested revision. Full click and keyboard journeys met the 200 ms result-rendering target. Instant scripted input exceeded it on the first trial of two runs. See the [measurements and limitations](docs/QA_REPORT.md#waktu-tampil-hasil).

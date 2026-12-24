@@ -1,4 +1,6 @@
-# Laporan QA BelajarPas — Issue #17
+# Laporan QA BelajarPas
+
+## Pengujian lokal · Issue #17
 
 **24 Desember 2026 · Revisi pengujian dan SonarQube `ce472a2` · Aplikasi `bf54aa2`**
 
@@ -14,7 +16,7 @@ Windows build 26300, Intel Core Ultra 9 185H, Node.js 22.12.0. Playwright menjal
 | Edge 159.0.4402.78 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
 | Firefox 162.0.1 (Playwright) | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
 
-Tidak ditemukan kegagalan khusus browser pada 45 skenario. Pengujian terbatas pada simulasi ukuran layar di Windows. Perangkat fisik, Safari, pembaca layar, beban hosting dan demo publik belum diuji.
+Tidak ditemukan kegagalan khusus browser pada 45 skenario. Pengujian terbatas pada simulasi ukuran layar di Windows. Perangkat fisik, Safari, pembaca layar dan beban hosting belum diuji. [Verifikasi Vercel](#verifikasi-vercel) dilakukan terpisah.
 
 ## Hasil verifikasi
 
@@ -79,4 +81,53 @@ Jalankan `npm run coverage` lalu `sonar-scanner` dengan server lokal aktif. Tes 
 | Temuan baru | 0 |
 | Security Hotspots Reviewed | Tidak berlaku, 0 hotspot |
 
-AC-04, AC-05 dan persetujuan pemilik proyek tetap menjadi bagian serah terima.
+## Pemeriksaan lanjutan 25 Desember 2026
+
+Pada revisi `231f96f`, isi `public/` sama dengan `bf54aa2`. Pengulangan `npm run coverage` dengan Node.js 22.12.0 menghasilkan 14 tes lulus dan cakupan baris, cabang serta fungsi 100%. Angka SonarQube di atas berasal dari pemindaian 24 Desember.
+
+Untuk FR-01, Playwright mengubah respons katalog di Chrome secara terpisah untuk empat kasus. Saat jumlah soal hanya tujuh, ID ganda, kategori asing menggantikan A, atau opsi A hilang, tombol mulai tetap nonaktif dan pesan Kuis belum tersedia muncul. Berkas katalog asli tidak berubah.
+
+Di Chrome pada 360 × 720 dan 1280 × 720, pengujian tanpa tetikus menggunakan Tab, Spasi, panah atas dan bawah, serta Enter. Fokus terlihat pada tiap tahap. Soal kosong dan formulir berisi spasi serta `abc@` menampilkan galat dan menghalangi hasil. Setelah perbaikan, delapan pilihan K menampilkan Kinestetik. Tombol Ke beranda mengembalikan fokus ke Mulai kuis. Lebar halaman dan komponen yang diperiksa, termasuk pesan galat serta judul hasil, tidak melampaui area tampil.
+
+[Bukti AC-04 dan AC-05](FINAL_SUBMISSION.md#verifikasi-bukti) lengkap secara lokal. Keputusan akhir pemilik proyek masih terbuka.
+
+## Pengukuran ulang 25 Desember 2026
+
+Playwright menjalankan Chrome 159.0.8154.113 tanpa jendela pada 1280 × 720. Setiap baris memakai proses Chrome baru, sepuluh navigasi lokal dan pola instan K V A A V K A V. Skenario dasar mengikuti [metode sebelumnya](#waktu-tampil-hasil). Dua variasi diagnostik memberi browser kesempatan menggambar sebelum pengukuran. Waktu tunggu tersebut tidak termasuk dalam durasi hasil.
+
+Semua waktu dalam ms sejak event submit. Tiga kolom waktu pertama mengacu pada percobaan pertama. Kolom klik mencatat saat pemanggilan `click()` tombol kirim selesai, kolom frame mencatat callback `requestAnimationFrame` berikutnya, dan kolom tampil mencatat saat kategori dan tips keduanya terlihat.
+
+| Skenario | Klik selesai | Frame | Tampil | Tampil percobaan 2–10 | ≤ 200 ms |
+|---|---:|---:|---:|---:|---:|
+| Instan A | 3,8 | 1.494,6 | 1.640,5 | 13,9–40,9 | 9/10 |
+| Instan B | 3,9 | 422,6 | 574,7 | 13,4–32,7 | 9/10 |
+| Dua frame sebelum kirim A | 4,7 | 30,4 | 115,9 | 17,8–19,5 | 10/10 |
+| Dua frame sebelum kirim B | 4,6 | 35,7 | 112,2 | 17,5–19,4 | 10/10 |
+| Gambar siap dan dua frame sebelum kuis A | 4,6 | 79,2 | 122,0 | 14,1–16,9 | 10/10 |
+| Gambar siap dan dua frame sebelum kuis B | 5,4 | 7,0 | 109,8 | 13,7–16,9 | 10/10 |
+
+**Kesimpulan.** Pada kedua lonjakan, sebagian besar jeda terjadi setelah klik selesai dan sebelum callback frame berikutnya. Pola ini muncul pada navigasi pertama proses Chrome baru. Pengukuran belum mengisolasi penyebab internal browser atau pengaruh beban perangkat. Target dasar tetap **18/20**. Hasil 40/40 pada variasi diagnostik tidak membuktikan perbaikan aplikasi. Menambahkan waktu tunggu sebelum pengiriman akan memindahkan jeda ke luar pengukuran. Kode aplikasi tetap sama.
+
+## Verifikasi Vercel
+
+Pada 25 Desember 2026, [demo publik BelajarPas](https://farrellokajaya-belajarpas.vercel.app/) terbuka tanpa login. Beranda, CSS, ilustrasi SVG dan empat modul JavaScript mengembalikan HTTP 200. Permintaan HEAD ke `/docs/QA_REPORT.md`, `/test/app.test.js` dan `/package.json` mengembalikan 404. Pemeriksaan ini terbatas pada tiga jalur tersebut.
+
+### Audit beranda
+
+Satu audit Lighthouse 12.8.2 dengan simulasi perangkat seluler memberi skor 100/100 untuk masing-masing kategori Performance, Accessibility, Best Practices dan SEO. Konten pertama dan elemen konten terbesar tampil pada 0,8 detik. Speed Index mencapai 1,2 detik, Total Blocking Time 10 ms dan Cumulative Layout Shift 0. Audit ini mengukur pemuatan beranda. Waktu tampil hasil kuis diukur terpisah.
+
+### Alur kuis dan waktu tampil hasil
+
+Playwright menjalankan Chrome 159.0.8154.113 tanpa login. Soal kosong, nama berisi spasi dan email `abc@` menghalangi pengguna melanjutkan. Setelah isian diperbaiki, kategori dan tips sesuai dengan katalog. Tidak ada galat JavaScript yang tertangkap selama sepuluh alur klik.
+
+Durasi berikut memakai [metode Element Timing](#waktu-tampil-hasil) dari pengiriman formulir hingga kategori dan tips terlihat. Rentang mencakup seluruh percobaan, termasuk percobaan pertama.
+
+| Skenario | Rentang (ms) | ≤ 200 ms |
+|---|---|---:|
+| Klik | 26,0–31,3 | 10/10 |
+| Instan A | 12,7–1.447,8 | 9/10 |
+| Instan B | 19,0–351,2 | 9/10 |
+
+Pada alur klik, percobaan kedua dan ketiga memakai lebar 360 px untuk Auditori dan Kinestetik. Delapan lainnya memakai 1280 px untuk Visual. Ketiganya mengikuti pola jawaban pada [tabel verifikasi](#hasil-verifikasi).
+
+Kedua rangkaian instan memakai lebar 1280 px dan pola Visual. Hanya percobaan pertama tiap proses Chrome yang melewati target. Klik selesai dalam 4,8 dan 4,1 ms, sedangkan callback frame berikutnya baru berjalan setelah 1.300,8 dan 215,5 ms. Pola yang sama muncul secara lokal. Pengujian ini belum membuktikan penyebab jeda atau peningkatan kecepatan hasil setelah deployment.
