@@ -77,6 +77,18 @@ test("Contact fields are required and excluded from native form submission", () 
   assert.match(html, /<noscript>Aktifkan JavaScript/);
 });
 
+test("Quiz and contact errors are linked to their controls", () => {
+  for (const [control, message] of [
+    ["fieldset", "error"],
+    ['input id="sample-name"', "name-error"],
+    ['input id="sample-email"', "email-error"],
+  ]) {
+    const tag = html.split(`<${control}`)[1].split(">")[0];
+    assert.ok(tag.includes(`aria-describedby="${message}"`));
+    assert.ok(html.includes(`id="${message}" role="alert"`));
+  }
+});
+
 test("Quiz and contact form validate in order, preserve edits and reset on exit", async (t) => {
   const elements = new Map();
   function querySelector(selector) {
@@ -219,6 +231,16 @@ test("Quiz and contact form validate in order, preserve edits and reset on exit"
   assert.equal(app.getResult(), null);
   click(start);
   assert.ok(radios.every((radio) => !radio.checked));
+  for (const code of "KKVAKKVK") {
+    choose(code);
+    next();
+  }
+  name.value = "Demo";
+  email.value = "demo@example.com";
   click(querySelector(".exit"));
+  assert.equal(name.value, "");
+  assert.equal(email.value, "");
+  assert.equal(contact.hidden, true);
+  assert.equal(app.getResult(), null);
   assert.equal(form.reset.mock.callCount(), 2);
 });

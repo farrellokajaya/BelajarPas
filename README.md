@@ -49,7 +49,7 @@ Press Ctrl+C to stop it.
 npm test
 ```
 
-The Node.js tests cover the landing page, question bank, navigation, answer changes, contact validation, and session reset.
+The Node.js tests cover the landing page, question bank, navigation, validation, scoring, study tips and session reset. See the [QA report](docs/QA_REPORT.md) for browser versions, performance measurements and limitations.
 
 For a browser check, try advancing without a selection. Choose an answer, move forward, then go back and change it. Finish all eight questions and select **Lanjut ke formulir**.
 
