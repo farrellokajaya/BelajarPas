@@ -1,4 +1,5 @@
 import { questions } from "./questions.js";
+import { scoreQuiz } from "./scoring.js";
 
 const start = document.querySelector("#start-quiz");
 const quiz = document.querySelector("#quiz");
@@ -17,9 +18,11 @@ const emailError = document.querySelector("#email-error");
 const error = document.querySelector("#error");
 const complete = document.querySelector("#complete");
 const answers = new Map();
+export let result = null;
 let index = 0;
 
 function showQuestion(number) {
+  result = null;
   index = number;
   const question = questions[index];
   complete.hidden = true;
@@ -44,6 +47,12 @@ function isAnswered(question) {
   return Object.hasOwn(question.options, answers.get(question.id));
 }
 
+function showMissingAnswer(number) {
+  showQuestion(number);
+  error.hidden = false;
+  radios[0].focus();
+}
+
 start.addEventListener("click", () => {
   answers.clear();
   quiz.showModal();
@@ -64,9 +73,7 @@ form.addEventListener("submit", (event) => {
 
   const missing = questions.findIndex((question) => !isAnswered(question));
   if (missing !== -1) {
-    showQuestion(missing);
-    error.hidden = false;
-    radios[0].focus();
+    showMissingAnswer(missing);
     return;
   }
 
@@ -104,7 +111,13 @@ contact.addEventListener("submit", (event) => {
     return;
   }
 
+  result = scoreQuiz(answers);
   clearContact();
+  if (!result) {
+    const missing = questions.findIndex((question) => !isAnswered(question));
+    showMissingAnswer(Math.max(0, missing));
+    return;
+  }
   complete.hidden = false;
   complete.querySelector("h2").focus();
 });
@@ -119,6 +132,7 @@ document.querySelector("#review").addEventListener("click", () => showQuestion(0
 document.querySelector(".exit").addEventListener("click", () => quiz.close());
 document.querySelector("#finish").addEventListener("click", () => quiz.close());
 quiz.addEventListener("close", () => {
+  result = null;
   answers.clear();
   form.reset();
   clearContact();
