@@ -18,8 +18,12 @@ const emailError = document.querySelector("#email-error");
 const error = document.querySelector("#error");
 const complete = document.querySelector("#complete");
 const answers = new Map();
-export let result = null;
+let result = null;
 let index = 0;
+
+export function getResult() {
+  return result;
+}
 
 function showQuestion(number) {
   result = null;
