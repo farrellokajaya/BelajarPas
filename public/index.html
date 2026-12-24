@@ -28,7 +28,7 @@
           Mulai kuis <span aria-hidden="true">↗</span>
         </button>
         <p class="hero-note">
-          Jawab 8 soal. Kamu bisa kembali untuk mengubah pilihanmu.
+          Jawab 8 soal, isi nama dan email contoh, lalu lihat hasilmu. Kamu bisa kembali untuk mengubah pilihanmu.
         </p>
         <p id="unavailable" role="alert" hidden>Kuis belum tersedia. Coba lagi nanti.</p>
         <noscript>Aktifkan JavaScript untuk menggunakan fitur kuis.</noscript>
@@ -88,9 +88,14 @@
         <button class="primary-button" id="show-result" type="submit" disabled>Lihat hasil</button>
       </div>
     </form>
-    <section id="complete" hidden>
-      <h2 tabindex="-1">Semua soal terjawab!</h2>
-      <p>Kamu bisa meninjau jawabanmu. Jika kembali ke beranda, jawaban akan dihapus.</p>
+    <section id="complete" aria-labelledby="category" hidden>
+      <h2 id="category" tabindex="-1">Hasil kuis</h2>
+      <p id="description"></p>
+      <div class="study-tip">
+        <h3><span aria-hidden="true">✳</span> Coba hari ini</h3>
+        <p id="tip"></p>
+      </div>
+      <p>Kamu juga bisa mencoba cara belajar lain.</p>
       <div class="actions">
         <button id="review" type="button">Tinjau jawaban</button>
         <button class="primary-button" id="finish" type="button">Ke beranda</button>

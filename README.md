@@ -2,9 +2,9 @@
 
 BelajarPas is an Indonesian-language quiz designed to help high school and university students explore their study habits and try a new way to learn.
 
-**Project status** — After validation, **Lihat hasil** calculates the score and opens the completion screen. Personalized results and study tips are planned for a later release.
+**Project status** — After validation, **Lihat hasil** displays one learning preference and a water cycle activity from the [local recommendation catalog](public/results.js). The result reflects the current answers and is an invitation to experiment with study methods.
 
-## Planned quiz experience
+## Quiz experience
 
 1. Answer eight questions about how you study.
 2. Enter a sample name and email address to view your result.
@@ -55,8 +55,9 @@ For a browser check, try advancing without a selection. Choose an answer, move f
 
 1. Try a spaces-only name and `abc@`. Check that both errors appear in Indonesian and focus moves to **Nama**.
 2. Select **Tinjau jawaban**. Check that the updated answer is still selected. Return to the form and verify both fields are empty.
-3. Enter `Demo` and `demo@example.com`, then select **Lihat hasil**. Check that the completion screen opens and both fields clear. Verify that the app sends no request and writes no contact details to the URL, console or browser storage.
+3. Enter `Demo` and `demo@example.com`, then select **Lihat hasil**. Check that focus moves to the category heading and both fields clear. Verify that the app sends no request and writes no contact details to the URL, console or browser storage.
 4. Press Escape and confirm that focus returns to the start button. Reopen the quiz and check that the first question has no selection.
+5. Check **Coba hari ini** for each category. Visual suggests drawing a diagram, Auditori suggests explaining rain aloud and Kinestetik suggests ordering cards. Use **Tinjau jawaban** to change the winning category and **Ke beranda** to clear the session.
 
 ### Generate a coverage report
 

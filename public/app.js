@@ -1,5 +1,6 @@
 import { questions } from "./questions.js";
 import { scoreQuiz } from "./scoring.js";
+import { results } from "./results.js";
 
 const start = document.querySelector("#start-quiz");
 const quiz = document.querySelector("#quiz");
@@ -17,6 +18,9 @@ const nameError = document.querySelector("#name-error");
 const emailError = document.querySelector("#email-error");
 const error = document.querySelector("#error");
 const complete = document.querySelector("#complete");
+const category = document.querySelector("#category");
+const description = document.querySelector("#description");
+const tip = document.querySelector("#tip");
 const answers = new Map();
 let result = null;
 let index = 0;
@@ -25,11 +29,17 @@ export function getResult() {
   return result;
 }
 
-function showQuestion(number) {
+function clearResult() {
   result = null;
+  complete.hidden = true;
+  category.textContent = "Hasil kuis";
+  description.textContent = "";
+  tip.textContent = "";
+}
+
+function showQuestion(number) {
   index = number;
   const question = questions[index];
-  complete.hidden = true;
   form.hidden = false;
   error.hidden = true;
   progress.value = index + 1;
@@ -122,8 +132,13 @@ contact.addEventListener("submit", (event) => {
     showMissingAnswer(Math.max(0, missing));
     return;
   }
+  const content = results[result.category];
+  category.textContent = content.label;
+  description.textContent = content.description;
+  tip.textContent = content.tip;
+  position.textContent = "Hasil kuis";
   complete.hidden = false;
-  complete.querySelector("h2").focus();
+  category.focus();
 });
 document.querySelector("#show-result").disabled = false;
 document.querySelector("#edit-answers").addEventListener("click", () => {
@@ -132,11 +147,14 @@ document.querySelector("#edit-answers").addEventListener("click", () => {
 });
 
 back.addEventListener("click", () => showQuestion(index - 1));
-document.querySelector("#review").addEventListener("click", () => showQuestion(0));
+document.querySelector("#review").addEventListener("click", () => {
+  clearResult();
+  showQuestion(0);
+});
 document.querySelector(".exit").addEventListener("click", () => quiz.close());
 document.querySelector("#finish").addEventListener("click", () => quiz.close());
 quiz.addEventListener("close", () => {
-  result = null;
+  clearResult();
   answers.clear();
   form.reset();
   clearContact();
