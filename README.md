@@ -2,15 +2,15 @@
 
 BelajarPas is an Indonesian-language quiz designed to help high school and university students explore their study habits and try a new way to learn.
 
-**Project status** — After validation, **Lihat hasil** displays one learning preference and a water cycle activity from the [local recommendation catalog](public/results.js). The result reflects the current answers and is an invitation to experiment with study methods.
+**[Submission overview](docs/FINAL_SUBMISSION.md)** · [Development workflow and contributions](docs/DEVELOPMENT_LOG.md#pembagian-kerja-dengan-ai) · [QA report](docs/QA_REPORT.md) · [Landing page plan](docs/PRD.md#rencana-landing-page)
 
 ## Quiz experience
 
-1. Answer eight questions about how you study.
-2. Enter a sample name and email address to view your result.
-3. Explore your visual, auditory, or kinesthetic learning preference and try a study tip.
+| 1. Answer eight questions | 2. Enter sample details | 3. Try a study activity |
+|---|---|---|
+| ![First question with the evaporation simulation selected](docs/screenshots/quiz.png) | ![Sample name and email before viewing the result](docs/screenshots/contact-form.png) | ![Visual result and a water cycle drawing exercise](docs/screenshots/result.png) |
 
-The result will reflect your answers in that session. You can experiment with any study method.
+Use `Demo` and `demo@example.com` to try the quiz. **Lihat hasil** shows one preference and a water cycle activity from the [local catalog](public/results.js). Review your answers to try a different approach.
 
 ## Technical overview
 
@@ -29,7 +29,7 @@ The development environment uses Node.js 22.12.0 and npm 10.9.0. Run the followi
 ### Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ### Start the development server
@@ -125,7 +125,6 @@ The following documents are written in Indonesian.
 | [Conceptual Entity Relationship Diagram](docs/ERD.md)              | Data relationships and lifecycle                    |
 | [Design Guidelines](docs/DESIGN.md)                                | The Buku Ceria visual style and screen interactions |
 
-## Deliverables
+## Verification summary
 
-- **3A — Quiz application.** Provide a demo link, two or three screenshots, or both. Include the development steps, key AI prompts, and tools used.
-- **3B — Landing page.** Submit the [landing page plan](docs/PRD.md#rencana-landing-page). A live page is optional.
+All 14 Node.js tests and 45 browser scenarios passed on the tested revision. Full click and keyboard journeys met the 200 ms result-rendering target. Instant scripted input exceeded it on the first trial of two runs. See the [measurements and limitations](docs/QA_REPORT.md#waktu-tampil-hasil).

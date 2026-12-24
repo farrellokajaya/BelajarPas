@@ -1,11 +1,11 @@
 # Product Requirements Document · BelajarPas
 
-**Versi 0.1 · Draf · 23 Desember 2026**  
+**Versi 0.1 · Implementasi per 24 Desember 2026**
 Acuan utama adalah Bagian 3, khususnya gambaran tugas, tabel hasil, 3A, dan 3B. Nomor kriteria AC merujuk ke [General Requirement Sheet](GENERAL_REQUIREMENT_SHEET.md).
 
 ## Masalah dan tujuan
 
-Hipotesis produk ini adalah siswa SMA dan mahasiswa yang bingung memilih cara mengulang materi akan terbantu oleh satu saran konkret berdasarkan kebiasaan mereka. Kuis memberi titik awal untuk bereksperimen. Hasilnya tidak dimaksudkan sebagai diagnosis atau ukuran kemampuan.
+Siswa SMA dan mahasiswa yang sudah membaca materi berulang kali terkadang masih kesulitan mengingatnya. BelajarPas menawarkan satu latihan yang bisa mereka coba berdasarkan jawaban kuis. Hasilnya menggambarkan kecenderungan pada sesi tersebut dan tidak mengukur kemampuan belajar.
 
 Keberhasilan prototipe dinilai dari kemampuan pengguna menyelesaikan kuis, melihat satu hasil yang sesuai dengan jawabannya, dan menemukan tips yang bisa dipraktikkan. Target penjualan dan pengumpulan kontak berada di luar lingkup.
 
@@ -18,34 +18,34 @@ Keberhasilan prototipe dinilai dari kemampuan pengguna menyelesaikan kuis, melih
 | Mengisi formulir | Mengetahui apakah saya perlu memberi kontak asli | Setelah delapan jawaban lengkap, tampilkan petunjuk “Gunakan nama dan email contoh. Isian tidak disimpan.” Kesalahan dapat diperbaiki tanpa mengulang kuis. | AC-02 |
 | Melihat hasil | Mendapat saran yang bisa dicoba | Setelah formulir valid, tampilkan satu kategori dan sedikitnya satu tips yang sesuai. | AC-03 |
 
-## Usulan isi kuis
+## Isi kuis
 
-Setiap soal menawarkan tiga pilihan yang mencerminkan kebiasaan berbeda. Contoh soal untuk meninjau arah konten sebelum menulis seluruh kuis adalah **“Saat mempelajari proses terjadinya hujan, apa yang paling ingin kamu lakukan?”**
+[Delapan soal](../public/questions.js) masing-masing menawarkan tiga pilihan. Soal pertama berbunyi **“Saat belajar tentang hujan, apa yang ingin kamu lakukan?”** Tabel berikut menghubungkan setiap pilihan dengan kategori yang mendapat satu poin. Tips diambil dari [katalog hasil](../public/results.js) berdasarkan skor akhir.
 
 | Contoh pilihan | Kategori internal | Contoh tips pada hasil |
 | --- | --- | --- |
-| Mengamati diagram siklus air | Visual | Buat peta konsep dan hubungkan tiap tahap dengan panah. |
-| Mendengarkan penjelasan prosesnya | Auditori | Jelaskan kembali satu topik dengan suara keras tanpa melihat catatan. |
-| Mencoba simulasi penguapan | Kinestetik | Gunakan benda di sekitar untuk memperagakan urutan proses. |
+| Mengamati diagram siklus air | Visual | Gambar siklus air dari ingatan. Hubungkan tiap tahap dengan panah, lalu cocokkan dengan catatanmu. |
+| Mendengarkan penjelasan tentang proses hujan | Auditori | Jelaskan proses hujan dengan suara keras. Buka catatan untuk memeriksa tahap yang terlewat. |
+| Mencoba simulasi penguapan | Kinestetik | Tulis tiap tahap siklus air di kartu terpisah. Acak kartunya, lalu susun kembali sesuai urutannya. |
 
-**Aturan skor yang disetujui untuk BelajarPas.** Setiap jawaban memberi satu poin. Jika beberapa kategori mendapat skor tertinggi yang sama, pilih kategori di antara mereka yang muncul paling awal menurut urutan soal 1–8. Mengubah jawaban tidak mengubah urutan tersebut. Lihat [contoh perhitungan](TECHNICAL_REQUIREMENT_SHEET.md#aturan-skor).
+**Aturan skor.** Setiap soal menyumbang satu poin berdasarkan pilihan terakhir. Jika skor tertinggi seri, aplikasi menelusuri soal 1–8 dan memilih kategori pertama yang termasuk dalam kelompok skor tertinggi. Urutan pengguna mengedit jawaban tidak memengaruhi aturan ini. Lihat [contoh perhitungan](TECHNICAL_REQUIREMENT_SHEET.md#aturan-skor).
 
 ## Rencana landing page
 
-Rencana berikut memenuhi cakupan tertulis 3B. Teks dapat diuji pada layar HP sebelum memutuskan apakah halaman perlu dipublikasikan.
+Halaman pengantar mengajak siswa SMA dan mahasiswa memulai kuis. Berikut isi [halaman yang sudah diimplementasikan](../public/index.html).
 
-| Urutan | Bagian | Teks usulan |
+| Urutan | Bagian | Teks di layar |
 | --- | --- | --- |
-| 1 | Judul | Cara belajar apa yang ingin kamu coba hari ini? |
-| 2 | Masalah | Sudah membaca catatan berkali-kali, tapi masih bingung saat harus menjelaskan materinya? |
-| 3 | Manfaat | Kenali kebiasaan belajarmu dan dapatkan satu tips untuk sesi belajar berikutnya. |
-| 4 | Cara kerja | Jawab 8 pertanyaan, isi nama dan email contoh, lalu lihat hasil dan tipsmu. |
-| 5 | Tombol utama | **Mulai Kuis** |
+| 1 | Judul | Belajar lebih pas buatmu. |
+| 2 | Masalah | Baca berulang kali, tapi materi belum melekat? |
+| 3 | Manfaat | Kenali kebiasaanmu dan temukan satu tips untuk sesi belajar berikutnya. |
+| 4 | Tombol utama | **Mulai kuis ↗** |
+| 5 | Cara kerja | Jawab 8 soal, isi nama dan email contoh, lalu lihat hasilmu. Kamu bisa kembali untuk mengubah pilihanmu. |
 
-Pengunjung membaca judul, mengenali masalahnya, melihat manfaat dan langkah kuis, lalu menekan **Mulai Kuis** untuk membuka soal pertama. Formulir muncul setelah kuis selesai dijawab.
+Pengunjung membaca judul, mengenali masalahnya, melihat manfaat dan langkah kuis, lalu menekan **Mulai kuis** untuk membuka soal pertama. Formulir muncul setelah kuis selesai dijawab.
 
 Di HP, susun konten dalam satu kolom. Gunakan paragraf pendek dan tombol selebar area konten agar mudah dijangkau. Pada lebar 360 piksel, teks dan tombol harus terlihat tanpa menggulir ke samping.
 
 ## Bukti produk
 
-Untuk 3A, jika menggunakan tiga tangkapan layar, pilih tampilan soal, formulir dengan data contoh, dan hasil beserta tips. Sertakan langkah kerja, prompt utama, serta alat yang benar-benar digunakan. Untuk 3B, salin rancangan halaman dan alur ke dokumen tugas. Tambahkan tautan hanya jika halaman telah tersedia dan dapat diakses.
+Lihat [tiga tangkapan layar satu sesi](FINAL_SUBMISSION.md), [langkah kerja dan penggunaan AI](DEVELOPMENT_LOG.md), serta [hasil pengujian](QA_REPORT.md).
