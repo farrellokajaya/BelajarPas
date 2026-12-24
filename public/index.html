@@ -74,6 +74,20 @@
         <button class="primary-button" type="submit">Lanjut</button>
       </div>
     </form>
+    <form id="contact" hidden autocomplete="off" novalidate>
+      <h2 tabindex="-1">Satu langkah lagi.</h2>
+      <p>Gunakan nama dan email contoh. Isian tidak disimpan.</p>
+      <label for="sample-name">Nama</label>
+      <input id="sample-name" type="text" required aria-describedby="name-error">
+      <p id="name-error" role="alert" hidden>Isi nama contoh.</p>
+      <label for="sample-email">Email</label>
+      <input id="sample-email" type="email" required aria-describedby="email-error">
+      <p id="email-error" role="alert" hidden>Gunakan format email seperti dara@example.com.</p>
+      <div class="actions">
+        <button id="edit-answers" type="button">Tinjau jawaban</button>
+        <button class="primary-button" id="show-result" type="submit" disabled>Lihat hasil</button>
+      </div>
+    </form>
     <section id="complete" hidden>
       <h2 tabindex="-1">Semua soal terjawab!</h2>
       <p>Kamu bisa meninjau jawabanmu. Jika kembali ke beranda, jawaban akan dihapus.</p>

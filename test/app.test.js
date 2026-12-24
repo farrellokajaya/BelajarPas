@@ -51,7 +51,17 @@ test("Eight distinct questions each offer one choice per category", () => {
   assert.match(html, /<progress id="progress" max="8"/);
 });
 
-test("Quiz validates each step, preserves edits and resets on exit", async (t) => {
+test("Contact fields are required and excluded from native form submission", () => {
+  const contact = html.match(/<form id="contact".*?<\/form>/s)[0];
+  assert.match(contact, /Gunakan nama dan email contoh\. Isian tidak disimpan\./);
+  assert.match(contact, /id="sample-name" type="text" required/);
+  assert.match(contact, /id="sample-email" type="email" required/);
+  assert.doesNotMatch(contact, /\sname=/);
+  assert.match(contact, /type="submit" disabled/);
+  assert.match(html, /<noscript>Aktifkan JavaScript/);
+});
+
+test("Quiz and contact form validate in order, preserve edits and reset on exit", async (t) => {
   const elements = new Map();
   function querySelector(selector) {
     if (!elements.has(selector)) {
@@ -69,6 +79,10 @@ test("Quiz validates each step, preserves edits and resets on exit", async (t) =
   const start = querySelector("#start-quiz");
   const progress = querySelector("#progress");
   const complete = querySelector("#complete");
+  const contact = querySelector("#contact");
+  const name = querySelector("#sample-name");
+  const email = querySelector("#sample-email");
+  const submit = () => contact.dispatchEvent(new Event("submit", { cancelable: true }));
   const error = querySelector("#error");
   const click = (element) => element.dispatchEvent(new Event("click"));
   const next = () => form.dispatchEvent(new Event("submit"));
@@ -80,6 +94,11 @@ test("Quiz validates each step, preserves edits and resets on exit", async (t) =
   quiz.showModal = t.mock.fn();
   quiz.close = () => quiz.dispatchEvent(new Event("close"));
   form.reset = t.mock.fn();
+  contact.querySelector = querySelector;
+  contact.reset = () => {
+    name.value = "";
+    email.value = "";
+  };
   complete.querySelector = querySelector;
   globalThis.document = { querySelector, querySelectorAll: () => radios };
   t.after(() => {
@@ -112,12 +131,45 @@ test("Quiz validates each step, preserves edits and resets on exit", async (t) =
     assert.equal(error.hidden, true);
     next();
   }
-  assert.equal(complete.hidden, false);
+  assert.equal(complete.hidden, true);
   assert.equal(form.hidden, true);
+  assert.equal(contact.hidden, false);
+  assert.equal(querySelector("#show-result").disabled, false);
+  name.value = "   ";
+  email.validity = { valid: false };
+  assert.equal(submit(), false);
+  assert.equal(name.focus.mock.callCount(), 1);
+  assert.equal(querySelector("#name-error").hidden, false);
+  name.value = "Demo";
+  name.dispatchEvent(new Event("input"));
+  assert.equal(querySelector("#name-error").hidden, true);
+  submit();
+  assert.equal(email.focus.mock.callCount(), 1);
+  assert.equal(querySelector("#email-error").hidden, false);
+  assert.equal(complete.hidden, true);
+  click(querySelector("#edit-answers"));
+  assert.equal(contact.hidden, true);
+  assert.equal(name.value, "");
+  assert.equal(radios.find((radio) => radio.checked).value, "K");
+  for (let i = 0; i < 8; i++) next();
+  name.value = "Demo";
+  email.value = "demo@example.com";
+  email.validity.valid = true;
+  email.dispatchEvent(new Event("input"));
+  assert.equal(submit(), false);
+  assert.equal(contact.hidden, true);
+  assert.equal(name.value, "");
+  assert.equal(email.value, "");
+  assert.equal(complete.hidden, false);
+  assert.equal(submit(), false);
+  assert.equal(complete.hidden, false);
   click(querySelector("#review"));
   assert.equal(radios.find((radio) => radio.checked).value, "K");
   for (let i = 0; i < 8; i++) next();
-  assert.equal(complete.hidden, false);
+  assert.equal(contact.hidden, false);
+  name.value = "Demo";
+  email.value = "demo@example.com";
+  submit();
   click(querySelector("#finish"));
   click(start);
   assert.ok(radios.every((radio) => !radio.checked));

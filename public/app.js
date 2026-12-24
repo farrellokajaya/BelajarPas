@@ -8,7 +8,12 @@ const radios = document.querySelectorAll('input[name="answer"]');
 const position = document.querySelector("#position");
 const progress = document.querySelector("#progress");
 const back = document.querySelector("#back");
-const next = document.querySelector('button[type="submit"]');
+const next = document.querySelector('#questions button[type="submit"]');
+const contact = document.querySelector("#contact");
+const sampleName = document.querySelector("#sample-name");
+const email = document.querySelector("#sample-email");
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
 const error = document.querySelector("#error");
 const complete = document.querySelector("#complete");
 const answers = new Map();
@@ -24,7 +29,7 @@ function showQuestion(number) {
   position.textContent = `Soal ${String(index + 1).padStart(2, "0")} dari 08`;
   title.textContent = question.prompt;
   back.hidden = index === 0;
-  next.textContent = index === questions.length - 1 ? "Selesai" : "Lanjut →";
+  next.textContent = index === questions.length - 1 ? "Lanjut ke formulir" : "Lanjut →";
 
   Object.entries(question.options).forEach(([code, text], i) => {
     const radio = radios[i];
@@ -66,9 +71,47 @@ form.addEventListener("submit", (event) => {
   }
 
   form.hidden = true;
-  complete.hidden = false;
+  contact.hidden = false;
   position.textContent = "8 dari 8 selesai";
+  contact.querySelector("h2").focus();
+});
+
+function clearContact() {
+  contact.hidden = true;
+  contact.reset();
+  nameError.hidden = true;
+  emailError.hidden = true;
+  sampleName.ariaInvalid = null;
+  email.ariaInvalid = null;
+}
+
+function markInvalid(field, message, invalid) {
+  message.hidden = !invalid;
+  field.ariaInvalid = String(invalid);
+}
+
+sampleName.addEventListener("input", () => markInvalid(sampleName, nameError, false));
+email.addEventListener("input", () => markInvalid(email, emailError, false));
+contact.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (contact.hidden) return;
+
+  markInvalid(sampleName, nameError, !sampleName.value.trim());
+  markInvalid(email, emailError, !email.validity.valid);
+  if (!nameError.hidden || !emailError.hidden) {
+    const firstInvalid = nameError.hidden ? email : sampleName;
+    firstInvalid.focus();
+    return;
+  }
+
+  clearContact();
+  complete.hidden = false;
   complete.querySelector("h2").focus();
+});
+document.querySelector("#show-result").disabled = false;
+document.querySelector("#edit-answers").addEventListener("click", () => {
+  clearContact();
+  showQuestion(0);
 });
 
 back.addEventListener("click", () => showQuestion(index - 1));
@@ -78,6 +121,7 @@ document.querySelector("#finish").addEventListener("click", () => quiz.close());
 quiz.addEventListener("close", () => {
   answers.clear();
   form.reset();
+  clearContact();
 });
 
 const ready = questions.length === 8 &&

@@ -2,7 +2,7 @@
 
 BelajarPas is an Indonesian-language quiz designed to help high school and university students explore their study habits and try a new way to learn.
 
-**Project status** — The Buku Ceria landing page and all eight quiz questions are available. You can review your answers before returning to the landing page. The contact form, scoring, and study tips are planned for later releases.
+**Project status** — Complete eight questions, review your answers and validate a sample name and email. **Lihat hasil** currently opens the completion screen. Scoring and study tips are planned for a later release.
 
 ## Planned quiz experience
 
@@ -43,9 +43,14 @@ Press Ctrl+C to stop it.
 npm test
 ```
 
-The Node.js tests cover the landing page, question bank, navigation, validation, answer changes, and session reset.
+The Node.js tests cover the landing page, question bank, navigation, answer changes, contact validation, and session reset.
 
-For a browser check, try advancing without a selection. Choose an answer, move forward, then go back and change it. Finish all eight questions and select **Tinjau jawaban** to check the updated answer. Press Escape and confirm that focus returns to the start button. Reopen the quiz and check that the first question has no selection.
+For a browser check, try advancing without a selection. Choose an answer, move forward, then go back and change it. Finish all eight questions and select **Lanjut ke formulir**.
+
+1. Try a spaces-only name and `abc@`. Check that both errors appear in Indonesian and focus moves to **Nama**.
+2. Select **Tinjau jawaban**. Check that the updated answer is still selected. Return to the form and verify both fields are empty.
+3. Enter `Demo` and `demo@example.com`, then select **Lihat hasil**. Check that the completion screen opens and both fields clear. Verify that the app sends no request and writes no contact details to the URL, console or browser storage.
+4. Press Escape and confirm that focus returns to the start button. Reopen the quiz and check that the first question has no selection.
 
 ### Generate a coverage report
 

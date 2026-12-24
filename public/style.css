@@ -285,21 +285,50 @@ legend {
   width: auto;
 }
 
-#error,
-#unavailable {
+[role="alert"] {
   color: #a62a21;
   font-weight: 600;
+}
+
+#contact h2 {
+  font-family: "Arial Black", sans-serif;
+  font-size: clamp(28px, 3vw, 54px);
+  line-height: 1.18;
+  margin: 22px 0 0;
+}
+
+#contact label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 700;
+}
+
+#contact > input {
+  width: 100%;
+  color: inherit;
+}
+
+#contact .actions {
+  margin-top: 24px;
+}
+
+#contact [role="alert"] {
+  margin: 8px 0 0;
+}
+
+#contact > input,
+.answer {
+  min-height: 44px;
+  padding: 13px 16px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--control-radius);
 }
 
 .answer {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
   margin-bottom: 10px;
-  padding: 13px 16px;
-  border: 1px solid var(--color-text);
-  border-radius: var(--control-radius);
   cursor: pointer;
 }
 
