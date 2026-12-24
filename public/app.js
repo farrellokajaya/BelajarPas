@@ -32,7 +32,7 @@ export function getResult() {
 function clearResult() {
   result = null;
   complete.hidden = true;
-  category.textContent = "";
+  category.textContent = "Hasil kuis";
   description.textContent = "";
   tip.textContent = "";
 }

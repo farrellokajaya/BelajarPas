@@ -200,7 +200,7 @@ test("Quiz and contact form validate in order, preserve edits and reset on exit"
   click(querySelector("#review"));
   assert.equal(app.getResult(), null);
   assert.equal(complete.hidden, true);
-  assert.equal(category.textContent, "");
+  assert.equal(category.textContent, "Hasil kuis");
   assert.equal(radios.find((radio) => radio.checked).value, "K");
   for (const code of "KVAAVKAV") {
     choose(code);
