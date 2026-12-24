@@ -107,10 +107,10 @@ Gunakan pesan yang menyebut tindakan perbaikan, misalnya “Pilih satu jawaban u
 
 ## Pemeriksaan sebelum serah terima
 
-Daftar ini berlaku untuk implementasi. Kontrol pemilih tema, menu layar, dan catatan prototipe hanya digunakan saat meninjau desain.
+Daftar ini mengacu pada [QA 24 Desember](QA_REPORT.md#hasil-verifikasi) dan [uji keyboard serta tampilan 25 Desember](QA_REPORT.md#pemeriksaan-lanjutan-25-desember-2026). Kontrol pemilih tema, menu layar, dan catatan prototipe hanya digunakan saat meninjau desain.
 
-- [ ] Pada lebar 360 dan 1280 px, periksa keempat layar tanpa gulir horizontal, termasuk judul Kinestetik dan teks kesalahan.
-- [ ] Gunakan Tab, tombol panah, Spasi, dan Enter untuk menyelesaikan kuis tanpa tetikus. Periksa indikator fokus di setiap tahap.
-- [ ] Coba melewati soal kosong, kembali untuk mengubah jawaban, lalu pastikan hanya pilihan terakhir yang dihitung.
-- [ ] Pastikan hasil tersembunyi jika nama hanya berisi spasi atau email tidak valid.
-- [ ] Periksa ketiga kategori, kecocokan tips, dan kasus skor seri berdasarkan [kriteria penerimaan](GENERAL_REQUIREMENT_SHEET.md#kriteria-penerimaan).
+- [x] Pada lebar 360 dan 1280 px, periksa keempat layar tanpa gulir horizontal, termasuk judul Kinestetik dan teks kesalahan.
+- [x] Gunakan Tab, tombol panah, Spasi, dan Enter untuk menyelesaikan kuis tanpa tetikus. Periksa indikator fokus di setiap tahap.
+- [x] Coba melewati soal kosong, kembali untuk mengubah jawaban, lalu pastikan hanya pilihan terakhir yang dihitung.
+- [x] Pastikan hasil tersembunyi jika nama hanya berisi spasi atau email tidak valid.
+- [x] Periksa ketiga kategori, kecocokan tips, dan kasus skor seri berdasarkan [kriteria penerimaan](GENERAL_REQUIREMENT_SHEET.md#kriteria-penerimaan).

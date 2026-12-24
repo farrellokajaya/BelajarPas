@@ -16,6 +16,29 @@ Pengguna dapat meninjau jawaban dan mengirim ulang formulir. Setiap soal hanya m
 - [Tahapan pengembangan, pembagian kerja dengan Codex, dan contoh instruksi](DEVELOPMENT_LOG.md)
 - [Bukti pengujian dan batas performa](QA_REPORT.md)
 
+### Alat yang digunakan
+
+| Kegiatan | Alat dan kegunaan |
+|---|---|
+| Pengembangan | HTML, CSS dan JavaScript untuk aplikasi. Codex membantu implementasi, pengujian dan dokumentasi. Git dan GitHub mencatat revisi, issue dan peninjauan PR. |
+| Menjalankan dan menguji | Node.js, npm dan http-server untuk server lokal, tes dan laporan cakupan LCOV. Playwright menjalankan Chrome, Edge dan Firefox. |
+| Pemeriksaan kualitas | SonarScanner mengirim hasil analisis dan cakupan ke SonarQube lokal. Chrome Element Timing mengukur waktu tampil kategori dan tips. |
+
 ## 3B. Rencana landing page
 
 [Rancangan halaman](PRD.md#rencana-landing-page) mencakup judul, masalah, manfaat, cara kerja, tombol, alur pengunjung dan tampilan HP. [Implementasi halaman](../public/index.html) membuka soal pertama saat pengunjung memilih **Mulai kuis**. Bukti untuk penilaian menggunakan tangkapan layar dan kode sumber.
+
+## 3B+ · Demo publik
+
+[Buka BelajarPas di Vercel](https://farrellokajaya-belajarpas.vercel.app/). Pilih **Mulai kuis**, jawab delapan soal, lalu masukkan `Demo` dan `demo@example.com`. Pilih **Lihat hasil** untuk membaca tips. [Hasil pengujian publik](QA_REPORT.md#verifikasi-vercel) mencakup ketiga kategori.
+
+## Verifikasi bukti
+
+Pemeriksaan pada 25 Desember 2026 mengacu pada [kriteria penerimaan](GENERAL_REQUIREMENT_SHEET.md#kriteria-penerimaan).
+
+| Kriteria | Hasil pemeriksaan |
+|---|---|
+| AC-04 · Lengkap | Ketiga gambar dapat dibuka dan memperlihatkan soal, formulir dengan data fiktif, serta hasil Visual beserta tips. [Catatan pengembangan](DEVELOPMENT_LOG.md) memuat tahapan dan parafrasa instruksi utama. Daftar alat tersedia di atas. |
+| AC-05 · Lengkap | Ketujuh unsur rencana 3B tersedia di PRD. Isi beranda sesuai dengan rencana. Pada lebar 360 dan 1280 px, tombol Mulai kuis membuka soal pertama. |
+
+Persetujuan akhir pemilik proyek masih terbuka. [Laporan QA](QA_REPORT.md#pengukuran-ulang-25-desember-2026) mencatat keterlambatan pada pengisian instan. Bukti lokal dapat diperiksa tanpa demo publik.

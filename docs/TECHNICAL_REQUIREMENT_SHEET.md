@@ -1,8 +1,8 @@
 # Technical Requirement Sheet · BelajarPas
 
-**Versi 0.1 · Draf · 23 Desember 2026**
+**Versi 0.2 · Verifikasi teknis · 25 Desember 2026**
 
-Bagian 3A menetapkan alur kuis dan hasil. Bagian 3B mewajibkan rancangan halaman. HTML, CSS, dan JavaScript adalah pilihan proyek. Detail validasi dan target performa masih berupa usulan yang perlu diuji.
+Bagian 3A menetapkan alur kuis dan hasil. Bagian 3B mewajibkan rancangan halaman. Aplikasi menggunakan HTML, CSS dan JavaScript. Validasi sudah diuji. Target usulan 200 ms terpenuhi pada alur klik dan keyboard, tetapi belum konsisten pada input instan.
 
 ## Kebutuhan fungsional
 
@@ -47,7 +47,7 @@ Aturan seri menghasilkan keluaran yang konsisten tanpa soal kesembilan. Konsekue
 
 ## Arsitektur dan antarmuka
 
-Gunakan [arsitektur statis](ARCHITECTURE.md) dengan HTML semantik, CSS mobile-first, dan JavaScript browser tanpa framework. Pengembangan lokal dapat memakai server berkas statis. Demo daring dapat memakai hosting statis gratis dengan HTTPS. Penyedia cloud belum dipilih. Tidak ada kebutuhan server on-premises, database, message broker, atau proses build khusus.
+Gunakan [arsitektur statis](ARCHITECTURE.md) dengan HTML semantik, CSS mobile-first, dan JavaScript browser tanpa framework. Pengembangan lokal dapat memakai server berkas statis. Vercel menyajikan demo melalui HTTPS. Tidak ada kebutuhan server on-premises, database, message broker, atau proses build khusus.
 
 | Antarmuka | Kontrak |
 | --- | --- |
@@ -62,11 +62,21 @@ Gunakan [arsitektur statis](ARCHITECTURE.md) dengan HTML semantik, CSS mobile-fi
 - Cegah pengiriman formulir bawaan. Biarkan tombol kirim nonaktif sampai penangan JavaScript siap dan hindari atribut `name` pada kolom kontak agar nilainya tidak terserialisasi saat navigasi bawaan. Jika JavaScript tidak aktif, tampilkan petunjuk melalui `noscript`.
 - Jangan masukkan isian ke URL, log, cookie, penyimpanan browser, atau permintaan jaringan. Gunakan teks biasa untuk memperbarui tampilan. Gunakan data contoh karena browser dapat menawarkan pengisian otomatis.
 - Akses kuis terbuka tanpa autentikasi dan peran pengguna. Hak mengubah kode dan menerbitkan situs mengikuti izin repo dan hosting. Jangan menaruh token di kode browser.
-- Gunakan HTTPS untuk aset publik. Tidak ada data peserta tersimpan yang memerlukan enkripsi saat disimpan, backup, atau audit log. Riwayat Git mencatat perubahan kode. Kebijakan log akses hosting perlu diperiksa saat penyedia dipilih.
+- Gunakan HTTPS untuk aset publik. Tidak ada data peserta tersimpan yang memerlukan enkripsi saat disimpan, backup, atau audit log. Riwayat Git mencatat perubahan kode. Pemeriksaan browser tidak mencakup log akses Vercel.
 
 ## Observabilitas dan pengujian
 
-Semua pemeriksaan berikut masih direncanakan. Catat lingkungan, hasil aktual, dan bukti tanpa identitas pada PR.
+### Status implementasi
+
+| Kebutuhan | Bukti dan batas pemeriksaan |
+|---|---|
+| FR-01 | [Tes katalog](../test/app.test.js) memeriksa delapan soal dan tiga opsi masing-masing. [Kode aplikasi](../public/app.js) menonaktifkan tombol mulai jika pemeriksaan katalog gagal. Empat [simulasi katalog rusak](QA_REPORT.md#pemeriksaan-lanjutan-25-desember-2026) lulus di Chrome. |
+| FR-02 hingga FR-05 | [QA](QA_REPORT.md#hasil-verifikasi) memverifikasi navigasi, koreksi jawaban, validasi, hasil, kirim ganda dan muat ulang. [Tes skor](../test/scoring.test.js) mencakup kasus seri dan masukan tidak sah. |
+| FR-06 | Tombol Mulai kuis berfungsi pada [beranda lokal](../public/index.html). Tombol juga membuka soal pertama dalam [pengujian di Vercel](QA_REPORT.md#verifikasi-vercel). |
+
+[Pengukuran ulang](QA_REPORT.md#pengukuran-ulang-25-desember-2026) mencatat dua pelanggaran target pada 20 percobaan instan. [Bukti serah terima](FINAL_SUBMISSION.md#verifikasi-bukti) AC-04 dan AC-05 sudah diperiksa secara lokal.
+
+### Prosedur pengujian
 
 | Jenis | Langkah dan hasil yang diharapkan |
 | --- | --- |
@@ -80,7 +90,7 @@ Semua pemeriksaan berikut masih direncanakan. Catat lingkungan, hasil aktual, da
 
 ## Verifikasi SonarQube
 
-Setelah aplikasi dan pengujian dapat dijalankan, buat issue khusus untuk memeriksa instalasi SonarQube lokal, memilih scanner yang kompatibel, dan menjalankan analisis pertama dari PowerShell. Simpan token di variabel lingkungan lokal atau GitHub Actions Secrets jika memakai CI. Jangan sertakan nilainya dalam repo, log, atau tangkapan layar.
+[Pemindaian 24 Desember](QA_REPORT.md#kualitas-kode) lulus Quality Gate dengan nilai A untuk ketiga kategori, cakupan kode baru 100% dan duplikasi 0%. Tidak ada hotspot yang perlu ditinjau. Simpan token di variabel lingkungan lokal atau GitHub Actions Secrets jika memakai CI. Jangan sertakan nilainya dalam repo, log, atau tangkapan layar.
 
 Periksa berkas HTML, CSS, dan JavaScript aplikasi. Kecualikan folder pribadi `file/`. Jalankan tes JavaScript sebelum pemindaian dan arahkan scanner ke [laporan cakupan LCOV](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/test-coverage/javascript-typescript-test-coverage) yang dihasilkan alat pengujian.
 

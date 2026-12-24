@@ -7,8 +7,8 @@
 | Proyek | BelajarPas — Kuis Gaya Belajar |
 | Pemilik produk | Belum ditetapkan secara formal untuk simulasi ini |
 | Sponsor | Tidak disebutkan dalam Bagian 3 |
-| Versi dan tanggal | 0.1 · 23 Desember 2026 |
-| Status persetujuan | Draf, menunggu tinjauan pemilik proyek |
+| Versi dan tanggal | 0.2 · 25 Desember 2026 |
+| Status persetujuan | Bukti AC-01 hingga AC-05 telah diperiksa. Menunggu keputusan pemilik proyek. |
 | Sumber | Dokumen tugas versi 9 Desember 2026, Bagian 3A, 3B, dan tabel hasil |
 
 ## Latar belakang dan tujuan bisnis
@@ -57,5 +57,7 @@ Target serah terima adalah satu alur kuis yang bisa diperiksa dari awal sampai h
 | AC-03 | Setiap kategori dapat muncul dengan tips yang sesuai. Hasil seri mengikuti aturan yang disepakati. | Perbandingan skor manual dengan hasil aplikasi |
 | AC-04 | Tersedia demo dan/atau 2–3 tangkapan layar, langkah kerja, prompt utama, dan daftar alat. | Pemeriksaan bukti 3A dan akses tautan jika ada |
 | AC-05 | Rencana berisi judul, masalah, manfaat, cara kerja, tombol ke kuis, alur pengunjung, dan catatan HP. | Pemeriksaan [rencana 3B](PRD.md#rencana-landing-page) |
+
+**Hasil verifikasi 25 Desember 2026.** AC-01 hingga AC-03 lulus [pengujian aplikasi](QA_REPORT.md#hasil-verifikasi). Bukti AC-04 dan AC-05 [lengkap secara lokal](FINAL_SUBMISSION.md#verifikasi-bukti). Target usulan 200 ms masih terlampaui pada dua percobaan instan dalam pengukuran ulang.
 
 **Persetujuan akhir** diberikan setelah pemilik proyek memeriksa bukti AC-01 hingga AC-05 dan mencatat keputusan, tanggal, serta temuan yang tersisa. Halaman live tidak menjadi syarat. Jika hasil belum lengkap, jelaskan bagian yang belum selesai beserta alasannya saat pengumpulan dan biarkan kriterianya terbuka.
