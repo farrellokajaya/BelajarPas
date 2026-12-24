@@ -1,6 +1,6 @@
 # BelajarPas · Buku Ceria
 
-**Desain terpilih — A · Versi 1.0 · 23 Desember 2026**
+**Desain terpilih — A · Versi 1.1 · 25 Desember 2026**
 
 BelajarPas mengajak siswa SMA dan mahasiswa mencoba satu cara belajar setelah menjawab delapan pertanyaan. Maskot buku menyambut pengguna di beranda. Saat kuis dimulai, pertanyaan dan pilihan jawaban menjadi pusat perhatian.
 
@@ -59,7 +59,7 @@ Bagian bawah menampilkan **01 Visual · 02 Auditori · 03 Kinestetik** dengan ga
 | Tombol | Mulai kuis ↗ |
 | Petunjuk | Jawab 8 soal, isi nama dan email contoh, lalu lihat hasilmu. |
 
-Tombol membuka soal pertama. Sesuai [rencana 3B](PRD.md#rencana-landing-page), publikasi landing page bersifat opsional. Kuis tetap dapat dibuka langsung.
+Tombol membuka soal pertama. Sesuai [rencana 3B](PRD.md#rencana-landing-page), [beranda publik](https://farrellokajaya-belajarpas.vercel.app/) dan kuis memakai satu alamat.
 
 ### 2. Pertanyaan
 

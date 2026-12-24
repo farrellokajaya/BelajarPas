@@ -1,6 +1,6 @@
 # Technical Requirement Sheet · BelajarPas
 
-**Versi 0.2 · Verifikasi teknis · 25 Desember 2026**
+**Versi 0.3 · Verifikasi teknis · 25 Desember 2026**
 
 Bagian 3A menetapkan alur kuis dan hasil. Bagian 3B mewajibkan rancangan halaman. Aplikasi menggunakan HTML, CSS dan JavaScript. Validasi sudah diuji. Target usulan 200 ms terpenuhi pada alur klik dan keyboard, tetapi belum konsisten pada input instan.
 
@@ -13,7 +13,7 @@ Bagian 3A menetapkan alur kuis dan hasil. Bagian 3B mewajibkan rancangan halaman
 | FR-03 | Nama wajib berisi karakter setelah spasi tepi dihapus. Email wajib lolos validasi HTML `type="email"` dan `required`. | Jika gagal, pertahankan jawaban dan fokuskan kolom bermasalah. Validasi hanya memeriksa format. | AC-02 |
 | FR-04 | Saat formulir valid, periksa kembali kelengkapan jawaban dan hitung skor dari pilihan terakhir. | Tampilkan satu kategori dan tips yang cocok. Pengiriman berulang tidak menambah skor. | AC-03 |
 | FR-05 | Muat ulang halaman. | Kembali ke awal tanpa memulihkan jawaban, isian, atau hasil dari penyimpanan aplikasi. | AC-02 |
-| FR-06 | Jika 3B+ dibuat, aktifkan tombol Mulai Kuis. | Buka awal kuis tanpa meminta kontak lebih dahulu. | AC-05, opsional untuk versi live |
+| FR-06 | Aktifkan tombol Mulai kuis pada beranda 3B+. | Buka awal kuis tanpa meminta kontak lebih dahulu. | AC-05, opsional untuk versi live |
 
 ## Aturan skor
 
@@ -40,7 +40,7 @@ Aturan seri menghasilkan keluaran yang konsisten tanpa soal kesembilan. Konsekue
 | --- | --- |
 | Respons | Usulan waktu dari pengiriman valid hingga hasil terlihat maksimal 200 ms pada setiap 10 percobaan lokal setelah aset dimuat. Catat browser dan perangkat. |
 | Throughput dan skala | Satu sesi aktif per halaman. Setiap penilaian membaca 8 jawaban di perangkat pengguna. Tidak ada permintaan server per jawaban. Kapasitas unduhan serentak bergantung pada hosting yang dipilih. |
-| Ketersediaan | Belum ada SLA atau target uptime. Jika demo dipublikasikan, periksa akses dari jendela privat sebelum penyerahan. |
+| Ketersediaan | Belum ada SLA atau target uptime. Sebelum penyerahan, periksa akses dari jendela privat. |
 | Aksesibilitas | Semua kontrol dapat dioperasikan dengan keyboard, memiliki label dan fokus terlihat. Gunakan fieldset dan legend untuk grup jawaban. Pesan kesalahan dapat dibaca tanpa mengandalkan warna. |
 | Tampilan | Uji lebar 360 dan 1280 piksel. Teks, pilihan, dan tombol tidak terpotong atau memerlukan gulir horizontal. |
 | Pemeliharaan | Pisahkan isi soal dan tips dari aturan skor. Fungsi skor menerima jawaban tanpa mengakses DOM sehingga bisa diuji secara mandiri. |
@@ -74,7 +74,7 @@ Gunakan [arsitektur statis](ARCHITECTURE.md) dengan HTML semantik, CSS mobile-fi
 | FR-02 hingga FR-05 | [QA](QA_REPORT.md#hasil-verifikasi) memverifikasi navigasi, koreksi jawaban, validasi, hasil, kirim ganda dan muat ulang. [Tes skor](../test/scoring.test.js) mencakup kasus seri dan masukan tidak sah. |
 | FR-06 | Tombol Mulai kuis berfungsi pada [beranda lokal](../public/index.html). Tombol juga membuka soal pertama dalam [pengujian di Vercel](QA_REPORT.md#verifikasi-vercel). |
 
-[Pengukuran ulang](QA_REPORT.md#pengukuran-ulang-25-desember-2026) mencatat dua pelanggaran target pada 20 percobaan instan. [Bukti serah terima](FINAL_SUBMISSION.md#verifikasi-bukti) AC-04 dan AC-05 sudah diperiksa secara lokal.
+[Pengukuran ulang](QA_REPORT.md#pengukuran-ulang-25-desember-2026) mencatat dua pelanggaran target pada 20 percobaan instan. [Bukti serah terima](FINAL_SUBMISSION.md#verifikasi-bukti) AC-04 dan AC-05 sudah diperiksa. [Demo publik](QA_REPORT.md#verifikasi-vercel) juga telah diuji.
 
 ### Prosedur pengujian
 
@@ -86,7 +86,7 @@ Gunakan [arsitektur statis](ARCHITECTURE.md) dengan HTML semantik, CSS mobile-fi
 | Privasi | Periksa Network, Storage, URL, dan Console saat mengirim dan memuat ulang. Pastikan kontak tidak terkirim atau tersimpan oleh aplikasi. Uji juga dengan JavaScript dinonaktifkan. |
 | Antarmuka | Uji keyboard dan kedua lebar layar. Periksa fokus saat gagal dan saat judul hasil muncul. Cocokkan tips dengan kategori. |
 | Performa dan beban | Gunakan panel Performance untuk 10 percobaan lokal. Periksa error Console. Uji beban hosting ditunda sampai ada target trafik dan lingkungan uji yang diizinkan. |
-| Serah terima | Cocokkan bukti 3A dan rencana 3B dengan AC-04 dan AC-05. Jika ada halaman live, uji tombol dari tautan publik. |
+| Serah terima | Cocokkan bukti 3A dan rencana 3B dengan AC-04 dan AC-05. Uji tombol dari tautan publik. |
 
 ## Verifikasi SonarQube
 
@@ -108,4 +108,4 @@ Pada PR yang mengubah kode aplikasi, catat revisi yang dipindai, status Quality 
 
 Kerjakan perubahan di branch issue. Tinjau diff, hasil tes, dan checks PR sebelum squash merge ke `main`.
 
-Jika demo diterbitkan, rilis hanya aset web yang diperlukan dari revisi yang lolos pemeriksaan. Ulangi alur lengkap dari tautan publik. Jika gagal, kembalikan versi terakhir yang lolos uji atau gunakan bukti tangkapan layar sambil mencatat batas verifikasi.
+Untuk deployment berikutnya, rilis hanya aset web yang diperlukan dari revisi yang lolos pemeriksaan. Ulangi alur lengkap dari tautan publik. Jika gagal, kembalikan versi terakhir yang lolos uji atau gunakan bukti tangkapan layar sambil mencatat batas verifikasi.

@@ -1,6 +1,6 @@
 # Product Requirements Document · BelajarPas
 
-**Versi 0.1 · Implementasi per 24 Desember 2026**
+**Versi 0.2 · Implementasi per 25 Desember 2026**
 Acuan utama adalah Bagian 3, khususnya gambaran tugas, tabel hasil, 3A, dan 3B. Nomor kriteria AC merujuk ke [General Requirement Sheet](GENERAL_REQUIREMENT_SHEET.md).
 
 ## Masalah dan tujuan
@@ -13,7 +13,7 @@ Keberhasilan prototipe dinilai dari kemampuan pengguna menyelesaikan kuis, melih
 
 | Tahap | Kebutuhan pengguna | Perilaku yang diharapkan | Kriteria |
 | --- | --- | --- | --- |
-| Memulai | Mengetahui apa yang akan saya dapat | Pengantar menyebut delapan soal, formulir contoh, dan tips belajar. Kuis dapat diakses langsung tanpa landing page live. | AC-01 |
+| Memulai | Mengetahui apa yang akan saya dapat | Pengantar menyebut delapan soal, formulir contoh, dan tips belajar. Tombol Mulai kuis di [beranda](https://farrellokajaya-belajarpas.vercel.app/) membuka soal pertama. | AC-01 |
 | Menjawab | Memilih kebiasaan yang paling sesuai | Setiap soal menerima satu pilihan. Pengguna dapat memperbaiki pilihan sebelum mengirim jawaban. Soal kosong ditandai. | AC-01 |
 | Mengisi formulir | Mengetahui apakah saya perlu memberi kontak asli | Setelah delapan jawaban lengkap, tampilkan petunjuk “Gunakan nama dan email contoh. Isian tidak disimpan.” Kesalahan dapat diperbaiki tanpa mengulang kuis. | AC-02 |
 | Melihat hasil | Mendapat saran yang bisa dicoba | Setelah formulir valid, tampilkan satu kategori dan sedikitnya satu tips yang sesuai. | AC-03 |

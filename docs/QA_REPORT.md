@@ -1,5 +1,16 @@
 # Laporan QA BelajarPas
 
+## Ringkasan eksekutif
+
+**25 Desember 2026.** [Demo Vercel](https://farrellokajaya-belajarpas.vercel.app/) dapat dibuka tanpa login. Sepuluh alur klik memenuhi target waktu tampil hasil 200 ms. Pada dua rangkaian input instan, percobaan pertama masing-masing melewati target. Penyebabnya masih terbuka.
+
+| Pemeriksaan | Hasil | Lingkup |
+|---|---|---|
+| [Tes otomatis dan SonarQube](#kualitas-kode) | 14/14 tes lulus, cakupan baris, cabang dan fungsi JavaScript 100%, Quality Gate lulus | Node.js dan pemindaian lokal |
+| [Lintas browser](#lingkungan) | 45/45 skenario lulus | Chrome, Edge dan Firefox pada lima ukuran layar simulasi, tiga kategori per ukuran |
+| [Audit beranda](#audit-beranda) | 100/100 untuk performa, aksesibilitas, praktik terbaik dan SEO | Satu audit Lighthouse seluler |
+| [Hasil kuis di Vercel](#alur-kuis-dan-waktu-tampil-hasil) | Klik 10/10 dalam 26,0–31,3 ms. Input instan 18/20 dalam batas target | Chrome, sejak formulir dikirim hingga kategori dan tips terlihat |
+
 ## Pengujian lokal · Issue #17
 
 **24 Desember 2026 · Revisi pengujian dan SonarQube `ce472a2` · Aplikasi `bf54aa2`**

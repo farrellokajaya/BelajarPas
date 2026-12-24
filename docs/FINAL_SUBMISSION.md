@@ -41,4 +41,4 @@ Pemeriksaan pada 25 Desember 2026 mengacu pada [kriteria penerimaan](GENERAL_REQ
 | AC-04 · Lengkap | Ketiga gambar dapat dibuka dan memperlihatkan soal, formulir dengan data fiktif, serta hasil Visual beserta tips. [Catatan pengembangan](DEVELOPMENT_LOG.md) memuat tahapan dan parafrasa instruksi utama. Daftar alat tersedia di atas. |
 | AC-05 · Lengkap | Ketujuh unsur rencana 3B tersedia di PRD. Isi beranda sesuai dengan rencana. Pada lebar 360 dan 1280 px, tombol Mulai kuis membuka soal pertama. |
 
-Persetujuan akhir pemilik proyek masih terbuka. [Laporan QA](QA_REPORT.md#pengukuran-ulang-25-desember-2026) mencatat keterlambatan pada pengisian instan. Bukti lokal dapat diperiksa tanpa demo publik.
+**Status serah terima per 25 Desember 2026.** Bukti 3A, 3B dan 3B+ tersedia. [Ringkasan QA](QA_REPORT.md#ringkasan-eksekutif) mencatat dua percobaan instan yang melewati target di Vercel. Keputusan penerimaan akhir belum tercatat.
